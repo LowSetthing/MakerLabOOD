@@ -8,6 +8,7 @@ class Device{
 + string Name
 + string Location
 + DeviceStatus Status
++ MaintenanceReport Report
 + bool Certificate
 + TimeSpan MaxTime
     }
@@ -34,7 +35,7 @@ class ICostCalculate{
 }
 
 class VrSet{
-
++ CleaningSession()
 }
 
 class DeviceStatus{
@@ -58,8 +59,8 @@ class Student{
 + Student()
 }
 
-class Worker{
-+ Worker()
+class Staff{
++ Staff()
 }
 
 class CostCentre{
@@ -67,13 +68,13 @@ class CostCentre{
 + string Name
 + Decimal BudgetInEuro
 + TimeSpan ValidityPeriod
-+ List~Worker~
++ List~Staff~
 + List~BudgetKeeper~
 }
 
 class Reservation{
-+ TimeSpan StartTime
-+ TimeSpan EndTime
++ DateTime StartTime
++ DateTime EndTime
 + TimeSpan SessionTime
 }
 
@@ -87,8 +88,25 @@ class Declaration{
 }
 
 class MaintenanceReport{
-+ enum Category
-+ enum Severity
++ Category category
++ Severity severity
+}
+
+class Category{
+<<Enumeration>>
+Mechanical
+Electric
+Software
+Gebruikersfout
+}
+
+class Severity{
+<<Enumeration>>
+Low
+Normal
+High
+
+
 }
 
 class IPricingStrategy{
@@ -117,7 +135,7 @@ Device <|-- Certificate
 User <|-- Certificate
 User <|-- LabManager
 User <|-- Student
-User <|-- Worker
+User <|-- Staff
 User "*" --> "1" IPricingStrategy : + DiscountMethod
 User "1" -- "0..*" Reservation : makes
 
@@ -127,7 +145,9 @@ Reservation "1" -- "0..1" Declaration : results in
 User "1" -- "0..*" Declaration : submits
 Declaration "0..*" -- "1" CostCentre : charged to
 
-Device "1" -- "0..*" MaintenanceReport : has
+Device o-- MaintenanceReport : has
+MaintenanceReport ..> Category : uses
+MaintenanceReport ..> Severity : uses
 Device ..> DeviceStatus : uses
 
 ThreeDPrinter ..|> ICostCalculate
