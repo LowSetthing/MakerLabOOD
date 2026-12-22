@@ -130,9 +130,9 @@ Device <|-- LaserCutter
 Device <|-- SolderingStation
 Device <|-- ThreeDPrinter
 Device <|-- VrSet
-Device <|-- Certificate
+Device o-- Certificate
 
-User <|-- Certificate
+User o-- Certificate
 User <|-- LabManager
 User <|-- Student
 User <|-- Staff
