@@ -155,7 +155,7 @@ LaserCutter ..|> ICostCalculate
 SolderingStation ..|> ICostCalculate
 VrSet ..|> ICostCalculate
 
-IPricingStrategy <|.. HalfOff
-IPricingStrategy <|.. Full
-IPricingStrategy <|.. HalfExtra
+IPricingStrategy <.. HalfOff
+IPricingStrategy <.. Full
+IPricingStrategy <.. HalfExtra
 ````
