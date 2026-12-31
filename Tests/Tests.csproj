@@ -19,7 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\EindopdrachtOOD.csproj" />
+    <ProjectReference Include="..\EindopdrachtOOD\EindopdrachtOOD.csproj" />
   </ItemGroup>
 
 </Project>
