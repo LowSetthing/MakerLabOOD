@@ -25,5 +25,5 @@ decimal printerCost = threeDPrinter.CalculateCost(printerUsage);
 Console.WriteLine($"The price for the 3D Printer: \r\n {printerCost:C}");
 
 var vrUsage = new SessionUsage(TimeSpan.FromHours(1));
-decimal vrCost = vrSet.CalculateCost(printerUsage);
+decimal vrCost = vrSet.CalculateCost(vrUsage);
 Console.WriteLine($"The price for the VR set: \r\n {vrCost:C}");
