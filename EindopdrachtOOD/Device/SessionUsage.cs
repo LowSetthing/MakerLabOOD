@@ -1,3 +1,10 @@
-﻿namespace EindopdrachtOOD.Device;
+﻿using System.Runtime.CompilerServices;
 
-public record SessionUsage(TimeSpan Duration, decimal Grams = 0);
+namespace EindopdrachtOOD.Device;
+
+public record SessionUsage(TimeSpan Duration, decimal Grams = 0)
+{
+    public TimeSpan Duration { get; } = Duration > TimeSpan.Zero
+        ? Duration
+        : throw new ArgumentOutOfRangeException(nameof(Duration), "Duration must be greater than zero");
+};

@@ -10,6 +10,6 @@ public abstract class Device
 
     public bool IsTooLong(SessionUsage usage)
     {
-        return usage.Duration > MaxDuration;
+        return usage.Duration > MaxDuration; // returns true if duration exceeds the maximum duration.
     }
 }
